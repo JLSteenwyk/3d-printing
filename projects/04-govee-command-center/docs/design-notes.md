@@ -23,7 +23,7 @@ Use matte charcoal PETG for prototypes; ASA optional after material and
 temperature testing. Rounded edges, removable rear cover, heat-set inserts
 and ventilation around electronics. Protect battery from sharp fasteners,
 pressure, heat and pinching; use serviceable retention and strain relief.
-Design modular bottom control strip with four labeled MX caps and a dial,
+Design modular bottom control strip with four labeled MX caps and two distinct dials (screen and lights),
 generous spacing for blind operation, and a keyed detachable connector.
 Standard MX geometry is a starting point; print switch/insert clearance
 coupons first. Verify stem and plate compatibility with actual switches.
@@ -39,7 +39,7 @@ Check board logic levels, pin multiplexing and free GPIO before wiring.
 An I2C expander for scene buttons is an option if GPIO is limited. Prototype
 with breadboard/breakouts before fabricating a Kailh socket PCB. Verify exact
 footprint, encoder shaft diameter/shape, thread length, mounting and push
-travel. No pin numbers or schematic are finalized.
+travel. The separate lighting potentiometer requires one suitable analog input plus supply and ground, or an external I2C ADC if necessary. See [lighting dial specification](light-brightness-dial.md) for electrical and firmware requirements. No pin numbers or schematic are finalized.
 
 Use only a pack compatible with the board's charger, protection requirements,
 connector polarity and voltage. Verify charging current, USB supply rating,
@@ -66,6 +66,7 @@ Never embed secrets in committed firmware, logs, or screenshots.
 ### Interaction contract
 - Four physical scene buttons: WORK, RELAX, NIGHT, ALL OFF, configurable.
 - Encoder rotation: display backlight only, bounded level.
+- Lighting potentiometer: bounded absolute setpoint, selected dimmable light or group, with soft pickup and no automatic changes on selection, startup or reconnect. See [lighting dial specification](light-brightness-dial.md).
 - Short press: toggle display idle/wake, restore prior brightness.
 - Long press: settings (proposed); suppress short press after long press.
 - Idle: screen blank but network and scene buttons remain operational.
@@ -82,7 +83,7 @@ Never embed secrets in committed firmware, logs, or screenshots.
 3. Configure Home Assistant safely on existing Pi and test one Govee device;
    inventory supported services and avoid assuming all scenes are available.
 4. Implement mock LVGL dashboard, then HA integration, reconnect and feedback.
-5. Breadboard switches and encoder; test debounce, idle/wake and scene behavior.
+5. Breadboard switches, encoder and lighting potentiometer; test debounce, idle/wake, soft pickup, endpoints, target selection and scene behavior.
 6. Design/verify KiCad PCB and keyed harness only after pinout validation.
 7. Create parametric CAD (OpenSCAD or repository-compatible source tooling)
    for bezel, rear housing, detachable button module, keycaps and dock.
@@ -91,7 +92,7 @@ Never embed secrets in committed firmware, logs, or screenshots.
 8. Slice in Bambu Studio; check each part's usable build envelope, supports,
    fastener fit and cable clearances. Print and measure fit.
 9. Validate complete assembly: button reliability, encoder wake and dimming,
-   network loss/recovery, lighting controls, charge/discharge, dock stability
+   network loss/recovery, lighting dial pickup and endpoint behavior, lighting controls, charge/discharge, dock stability
    and component/battery temperatures. Record failures and revisions.
 
 Suggested future layout: `src/` (parametric CAD), `models/` (STL),
